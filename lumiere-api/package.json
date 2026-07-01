@@ -1,0 +1,25 @@
+{
+  "name": "lumiere-beaute-api",
+  "version": "1.0.0",
+  "description": "API backend para clínica de estética Lumière Beauté",
+  "main": "index.js",
+  "scripts": {
+    "start":   "node index.js",
+    "dev":     "nodemon index.js",
+    "worker":  "node sms-worker.js",
+    "setup":   "node scripts/hash-password.js",
+    "db:seed": "psql $DATABASE_URL -f ../lumiere-db/01_schema.sql && psql $DATABASE_URL -f ../lumiere-db/02_logica.sql && psql $DATABASE_URL -f ../lumiere-db/03_seed.sql"
+  },
+  "dependencies": {
+    "cors":        "^2.8.5",
+    "dotenv":      "^16.4.5",
+    "express":     "^4.19.2",
+    "jsonwebtoken":"^9.0.2",
+    "node-cron":   "^3.0.3",
+    "pg":          "^8.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": { "node": ">=18" }
+}
